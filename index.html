@@ -13,7 +13,7 @@
         <div class="flex flex-1 items-center justify-between gap-10">
             <div class="text-2xl font-bold">ShopEase</div>
             <div class="flex-1">
-                <input id="searchInput" placeholder="search products" class="border p-3 rounded-lg w-[40%]"/>
+                <input id="searchInput" placeholder="search products" class="border p-3 rounded-lg w-[40%]" />
             </div>
         </div>
         <div class="flex items-center justify-between gap-10">
@@ -28,8 +28,34 @@
     </section>
     <section>
         <h1 class="text-3xl font-bold text-center mt-4">Our Products</h1>
-        <div class="grid grid-cols-3 gap-6 p-4 w-full products_container ">
-</div>
+        <div class="flex justify-center gap-10 my-6">
+            <select id="categorySelect"
+                class="border border-gray-300 rounded-lg px-4 py-3 bg-white text-gray-700 cursor-pointer">
+                <option value="all">All Categories</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Fashion">Fashion</option>
+                <option value="home">Home</option>
+                <option value="Beauty">Beauty</option>
+                <option value="Books">Books</option>
+            </select>
+            <select id="sortBySelect"
+                class="border border-gray-300 rounded-lg px-4 py-3 bg-white text-gray-700 cursor-pointer">
+                <option value="default">Default</option>
+                <option value="lowtohigh">Low to high</option>
+                <option value="hightolow">High to low</option>
+                <option value="rating">Rating - Highest first</option>
+                <option value="name">Name - A to Z</option>
+            </select>
+
+            <input class="border border-gray-300 rounded-lg px-4 py-3 bg-white text-gray-700 cursor-pointer"
+                type="number" id="minPrice" placeholder="Min price" />
+
+            <input class="border border-gray-300 rounded-lg px-4 py-3 bg-white text-gray-700 cursor-pointer"
+                type="number" id="maxPrice" placeholder="Max price" />
+        </div>
+
+        <div class="grid grid-cols-3 gap-6 p-4 w-full products_container">
+        </div>
     </section>
     <script src="./ecom_js_project.js" type="module"></script>
     <!-- <script src="./home.js" type="module"></script> -->

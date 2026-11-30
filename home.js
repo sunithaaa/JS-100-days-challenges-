@@ -3,12 +3,16 @@ import { products } from "./data.js"
 export function renderProductCards() {
    const productsContainer = document.getElementsByClassName("products_container");
    const searchInput = document.getElementById("searchInput")
+   const categorySelect = document.getElementById("categorySelect");
+   const sortDropdown = document.getElementById("sortBySelect");
+   const minPrice = document.getElementById("minPrice");
+   const maxPrice = document.getElementById("maxPrice");
 
    function displayEachProduct(productsData) {
 
       productsContainer[0].innerHTML = "";
 
-      if(productsData.length===0){
+      if (productsData.length === 0) {
          productsContainer[0].innerHTML = `<div>No products found</div>`
          return
       }
@@ -17,7 +21,7 @@ export function renderProductCards() {
          eachProduct.className = "border min-w-0 rounded-lg p-4 shadow-sm";
 
          eachProduct.innerHTML = `
-            <img src=${prod.image}>
+            <img src=${prod.image} class="w-full h-46 object-cover">
             <h1 class="text-xl font-bold">${prod.name}</h1>
             <h2>${prod.category}</h2>
             <p>⭐ ${prod.rating}</p>
@@ -29,57 +33,85 @@ export function renderProductCards() {
          return eachProduct
       })
       productsContainer[0].append(...eachProductCards)
-
    }
 
 
-   displayEachProduct(products)
+   let timer;
+
+   
+   function applyFilters() {
+      const searchValue = searchInput.value.toLowerCase().trim();
+      const categorySelectfilter = categorySelect.value.toLowerCase().trim();
+      const sortSelection = sortDropdown.value.toLowerCase().trim();
+      const minimumValue = Number(minPrice.value);
+      const maximumValue = Number(maxPrice.value);
+
+      console.log(minimumValue,maximumValue)
+
+   const filteredProducts = products.filter((prod) => {
+        const matchesSearch = prod.name.toLowerCase().includes(searchValue) ||
+        prod.category.toLowerCase().includes(searchValue);
+
+        const matchesCategory = categorySelectfilter === "all" ||
+        prod.category.toLowerCase() === categorySelectfilter;
+
+        const matchesMinPrice = minPrice.value === "" || prod.price >= minimumValue
+        const matchesMaxPrice = maxPrice.value === "" || prod.price <= maximumValue
 
 
- let timer;
+        return matchesSearch && matchesCategory && matchesMinPrice && matchesMaxPrice
+      }
+   )
+   
 
-// searchInput.addEventListener("input", (e) => {
+   const sortoptions = {
+      rating : (a,b)=>b.rating-a.rating,
+      lowtohigh : (a,b)=>a.price-b.price,
+      hightolow : (a,b)=>b.price-a.price,
+      name:(a,b)=>a.name.localeCompare(b.name)
+   }
 
-//     clearTimeout(timer);
+   if(sortoptions[sortSelection]){
+      filteredProducts.sort(sortoptions[sortSelection])
+   }
 
-//     timer = setTimeout(() => {
 
-//         console.log("Search executed after 500ms");
+   // if(sortSelection === "rating"){
+     
+   // filteredProducts.sort((a,b)=>b.rating-a.rating)
+   // }
+   // else if(sortSelection === "lowtohigh"){
+   //    filteredProducts.sort((a,b)=>a.price - b.price)
+   // }
+   // else if(sortSelection === "hightolow"){
+   //    filteredProducts.sort((a,b)=>b.price - a.price)
+   // }
+   // else if(sortSelection === "name"){
+   //    filteredProducts.sort((a,b)=>a.name.localeCompare(b.name))
+   // }
 
-//         const searchText = e.target.value.toLowerCase().trim();
+   displayEachProduct(filteredProducts)
 
-//         console.log("Search text:", searchText);
+   }
 
-//         const filteredProducts = products.filter((prod) => {
-//             return (
-//                 prod.name.toLowerCase().includes(searchText) ||
-//                 prod.category.toLowerCase().includes(searchText)
-//             );
-//         });
+   searchInput.addEventListener("input", () => {
+      clearTimeout(timer);
 
-//         console.log("Filtered products:", filteredProducts);
+      timer = setTimeout(() => {
+       applyFilters()
+      }, 500)
+   })
 
-//         displayEachProduct(filteredProducts);
+   categorySelect.addEventListener("change", () => {
+   applyFilters();
+   })
 
-//     }, 500);
-//     console.log("timererrr",timer)
-  
-// });
+   sortDropdown.addEventListener("change",()=>{
+      applyFilters();
+   })
 
-searchInput.addEventListener("input",(e)=>{
-   clearTimeout(timer);
+   minPrice.addEventListener("input", applyFilters);  
+   maxPrice.addEventListener("input", applyFilters);
 
-   timer = setTimeout(()=>{
-     const searchText = e.target.value.toLowerCase().trim();
-
-     const filteredPRoducts = products.filter((prod)=>{
-      return (
-         prod.name.toLowerCase().includes(searchText) ||
-         prod.category.toLowerCase().includes(searchText)
-      )
-
-     })
-     displayEachProduct(filteredPRoducts)
-   },3000)
-})
+   applyFilters()
 }
