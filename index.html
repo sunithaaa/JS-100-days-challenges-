@@ -28,7 +28,7 @@
     </section>
     <section>
         <h1 class="text-3xl font-bold text-center mt-4">Our Products</h1>
-        <div class="flex justify-center gap-10 my-6">
+        <div class="flex justify-center gap-10 my-6 flex-wrap">
             <select id="categorySelect"
                 class="border border-gray-300 rounded-lg px-4 py-3 bg-white text-gray-700 cursor-pointer">
                 <option value="all">All Categories</option>
@@ -63,6 +63,13 @@
                 <option value="1">1 Star & Above</option>
 
             </select>
+            <select id = "stockSelect"
+                            class="border border-gray-300 rounded-lg px-4 py-3 bg-white text-gray-700 cursor-pointer">
+                <option value="all">All</option>
+                <option value="inStock">In Stock</option>
+                <option value="outStock">Out of the stock</option>
+            </select>
+            <button class="border border-gray-300 rounded-lg px-4 py-3 bg-white text-gray-700 cursor-pointer" id="clearFilters">Clear All Filters</button>
         </div>
 
         <div class="grid grid-cols-3 gap-6 p-4 w-full products_container">

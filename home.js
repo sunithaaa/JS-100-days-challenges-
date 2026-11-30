@@ -8,6 +8,8 @@ export function renderProductCards() {
    const minPrice = document.getElementById("minPrice");
    const maxPrice = document.getElementById("maxPrice");
    const ratingSelect = document.getElementById("ratingSelect")
+   const stockSelect = document.getElementById("stockSelect")
+   const clearFilters = document.getElementById("clearFilters")
 
    function displayEachProduct(productsData) {
 
@@ -28,6 +30,7 @@ export function renderProductCards() {
             <p>⭐ ${prod.rating}</p>
             <p class="font-bold mt-2">₹${prod.price}</p>
             <p>${prod.stock > 0 ? "In Stock" : "Out of Stock"}  </p>
+            <button class="w-fit px-4 py-2 border border-gray-300 bg-gray-500 text-white cursor-pointer rounded-lg">Add to cart</button>
          `;
 
 
@@ -46,8 +49,8 @@ export function renderProductCards() {
       const sortSelection = sortDropdown.value.toLowerCase().trim();
       const minimumValue = Number(minPrice.value);
       const maximumValue = Number(maxPrice.value);
-
-      console.log(minimumValue, maximumValue)
+      const selectedRatingValue = Number(ratingSelect.value);
+      const selectedStockValue = stockSelect.value
 
       const filteredProducts = products.filter((prod) => {
          const matchesSearch = prod.name.toLowerCase().includes(searchValue) ||
@@ -59,8 +62,11 @@ export function renderProductCards() {
          const matchesMinPrice = minPrice.value === "" || prod.price >= minimumValue
          const matchesMaxPrice = maxPrice.value === "" || prod.price <= maximumValue
 
+         const ratingValue = ratingSelect.value === "all" || prod.rating >= selectedRatingValue
+        const matchesStock = selectedStockValue === "all" || selectedStockValue === "inStock" && prod.stock > 0 || selectedStockValue === "outStock" && prod.stock === 0
+ 
 
-         return matchesSearch && matchesCategory && matchesMinPrice && matchesMaxPrice
+         return matchesSearch && matchesCategory && matchesMinPrice && matchesMaxPrice && ratingValue && matchesStock
       }
       )
 
@@ -95,6 +101,19 @@ export function renderProductCards() {
 
    }
 
+   function clearFiltersss(){
+      searchInput.value = "";
+      categorySelect.value="all";
+      sortDropdown.value="default";
+      minPrice.value = ""
+      maxPrice.value= "";
+      ratingSelect.value="all"
+      stockSelect.value="all"
+
+      applyFilters()
+
+   }
+
    searchInput.addEventListener("input", () => {
       clearTimeout(timer);
 
@@ -114,5 +133,12 @@ export function renderProductCards() {
    minPrice.addEventListener("input", applyFilters);
    maxPrice.addEventListener("input", applyFilters);
 
-   applyFilters()
+   ratingSelect.addEventListener("change",applyFilters);
+
+   stockSelect.addEventListener("change",applyFilters);
+
+
+   applyFilters();
+
+   clearFilters.addEventListener("click",clearFiltersss)
 }
