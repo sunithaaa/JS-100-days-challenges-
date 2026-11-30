@@ -47,11 +47,22 @@
                 <option value="name">Name - A to Z</option>
             </select>
 
-            <input class="border border-gray-300 rounded-lg px-4 py-3 bg-white text-gray-700 cursor-pointer"
+            <input class="border border-gray-300 rounded-lg px-4 py-3 bg-white text-gray-700"
                 type="number" id="minPrice" placeholder="Min price" />
 
-            <input class="border border-gray-300 rounded-lg px-4 py-3 bg-white text-gray-700 cursor-pointer"
+            <input class="border border-gray-300 rounded-lg px-4 py-3 bg-white text-gray-700"
                 type="number" id="maxPrice" placeholder="Max price" />
+
+            <select id="ratingSelect"
+                class="border border-gray-300 rounded-lg px-4 py-3 bg-white text-gray-700 cursor-pointer">
+
+                <option value="all">All Ratings</option>
+                <option value="4">4 Stars & Above</option>
+                <option value="3">3 Stars & Above</option>
+                <option value="2">2 Stars & Above</option>
+                <option value="1">1 Star & Above</option>
+
+            </select>
         </div>
 
         <div class="grid grid-cols-3 gap-6 p-4 w-full products_container">

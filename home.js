@@ -7,6 +7,7 @@ export function renderProductCards() {
    const sortDropdown = document.getElementById("sortBySelect");
    const minPrice = document.getElementById("minPrice");
    const maxPrice = document.getElementById("maxPrice");
+   const ratingSelect = document.getElementById("ratingSelect")
 
    function displayEachProduct(productsData) {
 
@@ -38,7 +39,7 @@ export function renderProductCards() {
 
    let timer;
 
-   
+
    function applyFilters() {
       const searchValue = searchInput.value.toLowerCase().trim();
       const categorySelectfilter = categorySelect.value.toLowerCase().trim();
@@ -46,51 +47,51 @@ export function renderProductCards() {
       const minimumValue = Number(minPrice.value);
       const maximumValue = Number(maxPrice.value);
 
-      console.log(minimumValue,maximumValue)
+      console.log(minimumValue, maximumValue)
 
-   const filteredProducts = products.filter((prod) => {
-        const matchesSearch = prod.name.toLowerCase().includes(searchValue) ||
-        prod.category.toLowerCase().includes(searchValue);
+      const filteredProducts = products.filter((prod) => {
+         const matchesSearch = prod.name.toLowerCase().includes(searchValue) ||
+            prod.category.toLowerCase().includes(searchValue);
 
-        const matchesCategory = categorySelectfilter === "all" ||
-        prod.category.toLowerCase() === categorySelectfilter;
+         const matchesCategory = categorySelectfilter === "all" ||
+            prod.category.toLowerCase() === categorySelectfilter;
 
-        const matchesMinPrice = minPrice.value === "" || prod.price >= minimumValue
-        const matchesMaxPrice = maxPrice.value === "" || prod.price <= maximumValue
+         const matchesMinPrice = minPrice.value === "" || prod.price >= minimumValue
+         const matchesMaxPrice = maxPrice.value === "" || prod.price <= maximumValue
 
 
-        return matchesSearch && matchesCategory && matchesMinPrice && matchesMaxPrice
+         return matchesSearch && matchesCategory && matchesMinPrice && matchesMaxPrice
       }
-   )
-   
-
-   const sortoptions = {
-      rating : (a,b)=>b.rating-a.rating,
-      lowtohigh : (a,b)=>a.price-b.price,
-      hightolow : (a,b)=>b.price-a.price,
-      name:(a,b)=>a.name.localeCompare(b.name)
-   }
-
-   if(sortoptions[sortSelection]){
-      filteredProducts.sort(sortoptions[sortSelection])
-   }
+      )
 
 
-   // if(sortSelection === "rating"){
-     
-   // filteredProducts.sort((a,b)=>b.rating-a.rating)
-   // }
-   // else if(sortSelection === "lowtohigh"){
-   //    filteredProducts.sort((a,b)=>a.price - b.price)
-   // }
-   // else if(sortSelection === "hightolow"){
-   //    filteredProducts.sort((a,b)=>b.price - a.price)
-   // }
-   // else if(sortSelection === "name"){
-   //    filteredProducts.sort((a,b)=>a.name.localeCompare(b.name))
-   // }
+      const sortoptions = {
+         rating: (a, b) => b.rating - a.rating,
+         lowtohigh: (a, b) => a.price - b.price,
+         hightolow: (a, b) => b.price - a.price,
+         name: (a, b) => a.name.localeCompare(b.name)
+      }
 
-   displayEachProduct(filteredProducts)
+      if (sortoptions[sortSelection]) {
+         filteredProducts.sort(sortoptions[sortSelection])
+      }
+
+
+      // if(sortSelection === "rating"){
+
+      // filteredProducts.sort((a,b)=>b.rating-a.rating)
+      // }
+      // else if(sortSelection === "lowtohigh"){
+      //    filteredProducts.sort((a,b)=>a.price - b.price)
+      // }
+      // else if(sortSelection === "hightolow"){
+      //    filteredProducts.sort((a,b)=>b.price - a.price)
+      // }
+      // else if(sortSelection === "name"){
+      //    filteredProducts.sort((a,b)=>a.name.localeCompare(b.name))
+      // }
+
+      displayEachProduct(filteredProducts)
 
    }
 
@@ -98,19 +99,19 @@ export function renderProductCards() {
       clearTimeout(timer);
 
       timer = setTimeout(() => {
-       applyFilters()
+         applyFilters()
       }, 500)
    })
 
    categorySelect.addEventListener("change", () => {
-   applyFilters();
-   })
-
-   sortDropdown.addEventListener("change",()=>{
       applyFilters();
    })
 
-   minPrice.addEventListener("input", applyFilters);  
+   sortDropdown.addEventListener("change", () => {
+      applyFilters();
+   })
+
+   minPrice.addEventListener("input", applyFilters);
    maxPrice.addEventListener("input", applyFilters);
 
    applyFilters()
