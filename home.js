@@ -180,6 +180,7 @@ export function renderProductCards() {
       const totalQuantity = cart.reduce((total, item)=>{
          return total+item.quantity
       },0)
-      cartcount.textContent = totalQuantity
+      cartcount.textContent = totalQuantity;
+      localStorage.setItem("cart",JSON.stringify(cart))
    })
 }
