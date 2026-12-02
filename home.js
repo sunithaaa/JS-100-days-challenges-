@@ -10,6 +10,10 @@ export function renderProductCards() {
    const ratingSelect = document.getElementById("ratingSelect")
    const stockSelect = document.getElementById("stockSelect")
    const clearFilters = document.getElementById("clearFilters")
+   const cartcount = document.getElementById("cartcount")
+   const cart = [];
+
+
 
    function displayEachProduct(productsData) {
 
@@ -155,7 +159,27 @@ export function renderProductCards() {
    clearFilters.addEventListener("click", clearFiltersss)
 
 
-   productsContainer[0].addEventListener("click",()=>{
+   productsContainer[0].addEventListener("click",(e)=>{
+      const productId = e.target.closest("[data-id]")
+      const selectedProduct = products.find((prod)=>prod.id === Number(productId.dataset.id))
+      const exisitngProduct = cart.findIndex((item)=>item.id === selectedProduct.id);
 
+      if(selectedProduct.stock===0){
+         alert("Item is out of stock")
+         return
+      }
+      if(exisitngProduct!==-1){
+         cart[exisitngProduct].quantity++;
+      }else{
+         cart.push({
+            ...selectedProduct,
+            quantity:1
+         })
+      }
+      console.log(cart)
+      const totalQuantity = cart.reduce((total, item)=>{
+         return total+item.quantity
+      },0)
+      cartcount.textContent = totalQuantity
    })
 }
