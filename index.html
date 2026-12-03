@@ -18,7 +18,9 @@
         </div>
         <div class="flex items-center justify-between gap-10">
             <div>❤️Wishlist (1)</div>
-            <div>🛒 Cart (<span id="cartcount">0</span>)</div>
+            <div><a href="./cart.html" class="cursor-pointer">
+                    🛒 Cart (<span id="cartcount">0</span>)
+                </a></div>
             <div>👤Login</div>
         </div>
     </header>
@@ -47,11 +49,11 @@
                 <option value="name">Name - A to Z</option>
             </select>
 
-            <input class="border border-gray-300 rounded-lg px-4 py-3 bg-white text-gray-700"
-                type="number" id="minPrice" placeholder="Min price" />
+            <input class="border border-gray-300 rounded-lg px-4 py-3 bg-white text-gray-700" type="number"
+                id="minPrice" placeholder="Min price" />
 
-            <input class="border border-gray-300 rounded-lg px-4 py-3 bg-white text-gray-700"
-                type="number" id="maxPrice" placeholder="Max price" />
+            <input class="border border-gray-300 rounded-lg px-4 py-3 bg-white text-gray-700" type="number"
+                id="maxPrice" placeholder="Max price" />
 
             <select id="ratingSelect"
                 class="border border-gray-300 rounded-lg px-4 py-3 bg-white text-gray-700 cursor-pointer">
@@ -63,13 +65,14 @@
                 <option value="1">1 Star & Above</option>
 
             </select>
-            <select id = "stockSelect"
-                            class="border border-gray-300 rounded-lg px-4 py-3 bg-white text-gray-700 cursor-pointer">
+            <select id="stockSelect"
+                class="border border-gray-300 rounded-lg px-4 py-3 bg-white text-gray-700 cursor-pointer">
                 <option value="all">All</option>
                 <option value="inStock">In Stock</option>
                 <option value="outStock">Out of the stock</option>
             </select>
-            <button class="border border-gray-300 rounded-lg px-4 py-3 bg-white text-gray-700 cursor-pointer" id="clearFilters">Clear All Filters</button>
+            <button class="border border-gray-300 rounded-lg px-4 py-3 bg-white text-gray-700 cursor-pointer"
+                id="clearFilters">Clear All Filters</button>
         </div>
 
         <div class="grid grid-cols-3 gap-6 p-4 w-full products_container">

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="./output.css" rel="stylesheet">
+    <title>Cartpage</title>
+</head>
+<body>
+     <header class="flex w-full justify-between items-center p-4 bg-gray-800 text-white">
+        <div class="flex flex-1 items-center justify-between gap-10">
+            <div class="text-2xl font-bold"><a href="/index.html">ShopEase</a></div>
+            <div><a href="/index.html">Continue Shopping--></a></div>
+        </div>
+    </header>
+    <main>
+        <h1 class="text-2xl mx-4 my-4 font-bold">Cart Items</h1>
+        <h2 class="text-right m-4 underline cursor-pointer" id="clearCart">Clear cart</h2>
+        <div class="grid grid-cols-3 gap-6 mx-5">
+            <div class="col-span-2 border mx-4 my-4 p-4" id="cartContainer">1</div>
+            <div class="col-span-1 border my-4 p-4" id="orderSummary">Order summary</div>
+        </div>
+    </main>
+
+
+
+    <script src="./cart.js"></script>
+</body>
+</html>
