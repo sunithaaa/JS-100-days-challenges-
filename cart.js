@@ -68,42 +68,70 @@ function renderCart() {
 
 }
 
+function renderOrderSummary() {
+    const totalItems = productsAddedintoCart.reduce((total, item) => {
+        return total + item.quantity
+    }, 0)
+
+    const subTotal = productsAddedintoCart.reduce((total, item) => {
+        return total + (item.price * item.quantity)
+    }, 0)
+
+    const deliveryCharges = subTotal < 1000 ? 50 : 0
+
+    const grandTotal = subTotal + deliveryCharges
+
+    console.log(grandTotal)
+
+    orderSummary.innerHTML = `
+        <h2>Order Summary</h2>
+        <p>total Items : ${totalItems}
+         <p>Subtotal: ₹${subTotal}</p>
+        <p>Delivery Charges: ₹${deliveryCharges}</p>
+
+        <h3>Grand Total: ₹${grandTotal}</h3>
+
+        <button class="">Proceed to Checkout</button>
+    `
+}
+
 cartContainer.addEventListener("click", (e) => {
     // const removeItem = e.target.closest("[data-id]")
     const clickedButton = e.target.closest("[data-action]")
 
     // if (!removeItem) return;
-    if(!clickedButton) return;
+    if (!clickedButton) return;
 
     const productId = Number(clickedButton.dataset.id)
     const action = clickedButton.dataset.action
 
-    const selectedProduct = productsAddedintoCart.find((prod)=>prod.id===productId)
+    const selectedProduct = productsAddedintoCart.find((prod) => prod.id === productId)
 
-    if(!selectedProduct) return;
+    if (!selectedProduct) return;
 
-    if(action === "increase"){
-        selectedProduct.quantity++;  
+    if (action === "increase") {
+        selectedProduct.quantity++;
     }
-    else if(action === "decrease" ){
+    else if (action === "decrease") {
         selectedProduct.quantity--;
 
-        if(selectedProduct.quantity === 0){
-            productsAddedintoCart = productsAddedintoCart.filter((prod)=>prod.id !== productId)
+        if (selectedProduct.quantity === 0) {
+            productsAddedintoCart = productsAddedintoCart.filter((prod) => prod.id !== productId)
         }
     }
-    else if(action === "remove"){
-        productsAddedintoCart = productsAddedintoCart.filter((prod)=>prod.id !== productId)
+    else if (action === "remove") {
+        productsAddedintoCart = productsAddedintoCart.filter((prod) => prod.id !== productId)
 
     }
-   
+
     localStorage.setItem("cart", JSON.stringify(productsAddedintoCart))
     renderCart()
+    renderOrderSummary()
 
 })
 
 renderCart()
-
+renderOrderSummary()
 
 clearCart.addEventListener("click", () => {
     productsAddedintoCart = [];
